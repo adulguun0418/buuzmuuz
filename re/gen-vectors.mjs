@@ -1,6 +1,6 @@
 // Prints [input, expected] pairs from the reference engine (re/buuz.js), for
 // checking that the Swift port converts exactly the same way.
-import { convert } from '../../re/buuz.js';
+import { convert } from './buuz.js';
 
 const words = [
   'Buuz', 'Mongol', 'Ulaanbaatar', 'shuluun', 'khoyor', 'ger', 'ceceg', 'emeg', 'nqhqr', 'Qndqr',
@@ -20,4 +20,9 @@ for (let n = 0; n < 5000; n++) {
   words.push(s);
 }
 
-console.log(JSON.stringify(words.map((w) => [w, convert(w)])));
+const pairs = words.map((w) => [w, convert(w)]);
+if (process.argv.includes('--tsv')) {
+  process.stdout.write(pairs.map((p) => p.join('\t')).join('\n') + '\n');
+} else {
+  console.log(JSON.stringify(pairs));
+}

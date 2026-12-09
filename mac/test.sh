@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
 node scripts/gen-table.mjs --check
-node scripts/gen-vectors.mjs > build/vectors.json
+node ../re/gen-vectors.mjs > build/vectors.json
 xcrun --sdk macosx swiftc -O Sources/BuuzEngine.swift Sources/BuuzTable.swift Tests/main.swift \
   -o build/engine-tests
 build/engine-tests build/vectors.json

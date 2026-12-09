@@ -3,3 +3,4 @@ dist/
 *.exe
 .github/modernize/
 mac/build/
+windows/build/
