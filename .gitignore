@@ -4,3 +4,5 @@ dist/
 .github/modernize/
 mac/build/
 windows/build/
+.vercel
+.env*

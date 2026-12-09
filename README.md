@@ -3,7 +3,7 @@
 Type Mongolian Cyrillic with a Latin keyboard. This is a reimplementation of the
 [Buuz IME](https://code.google.com/archive/p/buuz/) (v1.0.4, by Odbayar Nyamtseren, Apache 2.0),
 reconstructed from its `buuz.ime` binary, as a web app and as input methods for Windows and macOS
-that work in every app.
+that work in every app. The web app is at https://buuzmuuz.vercel.app.
 
 - [`re/`](re/): the conversion engine (`buuz.js`), the 79 rules extracted from the binary plus
   two additions, `ts` → `ц` and `t-s` → `тс` (`buuz-table.json`), and the Python scripts used
