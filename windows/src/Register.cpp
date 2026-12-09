@@ -4,6 +4,7 @@
 // rundll32 BuuzTIP.dll,UninstallForUser  removes it again
 #include <windows.h>
 #include <msctf.h>
+#include <olectl.h>
 #include <wrl/client.h>
 
 #include <cstdio>
