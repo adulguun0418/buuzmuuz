@@ -64,6 +64,7 @@ static void Type(const std::wstring& keys) {
         else if (c == L'"') Tap(VK_OEM_7, true);
         else if (c == L',') Tap(VK_OEM_COMMA, false);
         else if (c == L'.') Tap(VK_OEM_PERIOD, false);
+        else if (c == L'-') Tap(VK_OEM_MINUS, false);
         else if (c == L'\b') Tap(VK_BACK, false);
         else if (c == L'\x1b') Tap(VK_ESCAPE, false);
         else if (c == L'|') Pump(1500);
@@ -150,6 +151,7 @@ int wmain(int argc, wchar_t** argv) {
         {L"buuz\x1b ", L"buuz ", "Esc keeps Latin"},
         {L"qndqr hwreh ", L"өндөр хүрэх ", "q / w"},
         {L"SHAR ob\"yekt ", L"ШАР объект ", "capitals and ъ"},
+        {L"tsetseg Bat-saikhan bat-ulzii ", L"цэцэг Батсайхан бат-улзий ", "ts / t-s / other hyphens"},
     };
 
     int failures = 0;

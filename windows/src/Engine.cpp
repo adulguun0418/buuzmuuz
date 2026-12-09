@@ -63,6 +63,13 @@ bool IsComposingKey(wchar_t c) {
     return (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') || c == L'\'' || c == L'"';
 }
 
+bool ContinuesWord(const std::wstring& raw, wchar_t c) {
+    const wchar_t last = raw.empty() ? 0 : raw.back();
+    if (last == L'-') return c == L's' || c == L'S';
+    if (c == L'-') return last == L't' || last == L'T';
+    return IsComposingKey(c);
+}
+
 std::wstring ConvertWord(const std::wstring& word) {
     int state = kMasc;  // a word starts as back-vowel
     std::wstring out;
@@ -102,8 +109,11 @@ std::wstring ConvertWord(const std::wstring& word) {
 std::wstring Convert(const std::wstring& text) {
     std::wstring out;
     std::wstring run;
-    for (wchar_t c : text) {
-        if (IsComposingKey(c)) {
+    for (size_t i = 0; i < text.size(); ++i) {
+        const wchar_t c = text[i];
+        const bool tsHyphen = c == L'-' && i + 1 < text.size() && ContinuesWord(run, c) &&
+                              ContinuesWord(run + c, text[i + 1]);
+        if (IsComposingKey(c) || tsHyphen) {
             run += c;
         } else {
             if (!run.empty()) {

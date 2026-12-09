@@ -30,6 +30,15 @@ enum BuuzEngine {
         c.isASCII && (c.isLetter || c == "'" || c == "\"")
     }
 
+    /// Whether key c continues the word typed so far. Like isComposingKey,
+    /// except that "ts" is ц, so a hyphen joins the word only between t and s
+    /// ("t-s" gives тс), and after "t-" any key but s finishes the word.
+    static func continuesWord(_ raw: String, _ c: Character) -> Bool {
+        if raw.last == "-" { return c == "s" || c == "S" }
+        if c == "-" { return raw.last == "t" || raw.last == "T" }
+        return isComposingKey(c)
+    }
+
     private static func applyCase(_ src: [Character], _ out: String, _ flags: Int) -> String {
         if flags & 1 == 0 { return out } // ъ Ъ ь Ь are spelled out explicitly
         var res = Array(out.lowercased())
@@ -78,8 +87,11 @@ enum BuuzEngine {
     static func convert(_ text: String) -> String {
         var out = ""
         var run = ""
-        for c in text {
-            if isComposingKey(c) {
+        let chars = Array(text)
+        for (i, c) in chars.enumerated() {
+            let tsHyphen = c == "-" && i + 1 < chars.count && continuesWord(run, c)
+                && continuesWord(run + "-", chars[i + 1])
+            if isComposingKey(c) || tsHyphen {
                 run.append(c)
             } else {
                 if !run.isEmpty { out += convertWord(run); run = "" }

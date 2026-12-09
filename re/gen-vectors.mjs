@@ -7,12 +7,14 @@ const words = [
   'ondor', 'hureh', 'hwreh', 'Sain baina uu', 'yesqn', 'Shine jil', 'chamd', 'sxcetka', 'malgai',
   'ehner', 'tqmqr', 'urt', 'wrt', 'eregtei', 'oi', 'Ai', 'AIMAG', 'ob"yekt', 'kino', "bol'", 'SHAR',
   'Ulaanbaatar hot, Mongol uls. Shine jiliin mend hurgeye!', "O'O\"U'U\"", "''\"\"", 'iii II Iii',
+  'tsetseg', 'Tsagaan', 'TSAGAAN', 'tsh', 'tts', 'its',
+  'Bat-saikhan', 'BAT-SUKH', 'bat-ulzii', 'cagaan-tsagaan', 't-s-t-s', 'tt-s', 't--s', '-ts-', 'T-', 'ger-tei',
 ];
 
 // Deterministic pseudo-random strings, weighted towards the keys that interact.
 let seed = 20121227;
 const rand = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32);
-const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\"shkcyioueqwOUIYSH  .,-1";
+const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\"shkcyioueqwOUIYSH  .,-1t-sT-S";
 for (let n = 0; n < 5000; n++) {
   let s = '';
   const len = 1 + Math.floor(rand() * 12);

@@ -11,10 +11,11 @@ USING IT
   Backspace removes the last Latin letter typed. Esc keeps the word as Latin.
   Typing speed makes no difference: "ya" is always я.
 
-  sh ш   ch ч   kh х   ye е   yo ё   yu ю   ya я   ii ий   sxc щ
+  sh ш   ch ч   kh х   ts ц   ye е   yo ё   yu ю   ya я   ii ий   sxc щ
   e э    y ы    q/w ө/ү   " ъ   ' ь   "" Ъ   '' Ь
   o/u give о/у, or ө/ү after э е ө ү in the same word; start a front-vowel
   word with q/w: qndqr -> өндөр, hwreh -> хүрэх.
+  t-s gives тс (ts is ц): Bat-saikhan -> Батсайхан.
 
 UNINSTALL
   Settings > Apps > Installed apps > Buuz > Uninstall.

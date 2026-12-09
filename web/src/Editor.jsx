@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { COMPOSING_KEY, backspace, canContinue, revertToLatin, typeKey } from './composer.js';
+import { backspace, canContinue, handlesKey, revertToLatin, typeKey } from './composer.js';
 import CopyButton from './CopyButton.jsx';
 import { useStoredState } from './useStoredState.js';
 
@@ -36,7 +36,7 @@ export default function Editor({ cyrillic }) {
       const { text, comp, cyrillic } = live.current;
       if (!cyrillic) return;
       const s = ta.selectionStart, t = ta.selectionEnd;
-      if (e.inputType === 'insertText' && e.data && COMPOSING_KEY.test(e.data)) {
+      if (e.inputType === 'insertText' && e.data && handlesKey({ comp }, e.data, s, t)) {
         e.preventDefault();
         apply(typeKey({ text, comp }, e.data, s, t));
       } else if (e.inputType === 'deleteContentBackward' && canContinue(comp, s, t)) {

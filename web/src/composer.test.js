@@ -1,6 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { typeKey, backspace, revertToLatin } from './composer.js';
+import { typeKey, backspace, revertToLatin, handlesKey } from './composer.js';
+
+// Types like the editor: keys the composer doesn't take are inserted as-is and end the word.
+function typeLikeEditor(chars) {
+  let s = { text: '', comp: null };
+  for (const ch of chars) {
+    const caret = s.caret ?? s.text.length;
+    s = handlesKey(s, ch, caret, caret)
+      ? typeKey(s, ch, caret, caret)
+      : { text: s.text.slice(0, caret) + ch + s.text.slice(caret), comp: null, caret: caret + 1 };
+  }
+  return s;
+}
+
+test('ts is ц, t-s keeps т and с', () => {
+  assert.equal(typeLikeEditor('tsetseg').text, 'цэцэг');
+  assert.equal(typeLikeEditor('Bat-saikhan ').text, 'Батсайхан ');
+  assert.equal(typeLikeEditor('bat-ulzii').text, 'бат-улзий');
+  assert.equal(typeLikeEditor('cagaan-tsagaan').text, 'цагаан-цагаан');
+  assert.equal(typeLikeEditor('t--s').text, 'т--с');
+});
+
+test('after t-, a letter other than s starts a new word', () => {
+  const s = typeLikeEditor('bat-u');
+  assert.equal(s.text, 'бат-у');
+  assert.deepEqual(s.comp, { start: 4, raw: 'u', len: 1 });
+});
 
 function typeAll(chars, s = { text: '', comp: null }, caret = s.text.length) {
   for (const ch of chars) {

@@ -6,9 +6,7 @@
 // State: { text, comp } where comp = { start, raw, len } or null.
 // `len` is the length of the converted word currently in `text` at `start`.
 // Every function returns { text, comp, caret }.
-import { convertWord } from '../../re/buuz.js';
-
-export const COMPOSING_KEY = /^[A-Za-z'"]$/;
+import { continuesWord, convertWord, isComposingKey } from '../../re/buuz.js';
 
 function render(text, start, oldLen, raw) {
   const out = convertWord(raw);
@@ -25,8 +23,17 @@ const compEnd = (comp) => comp.start + comp.len;
 export const canContinue = (comp, selStart, selEnd) =>
   !!comp && selStart === selEnd && selStart === compEnd(comp);
 
+const extends_ = (comp, ch, selStart, selEnd) =>
+  canContinue(comp, selStart, selEnd) && continuesWord(comp.raw, ch);
+
+// Whether typeKey takes this key: a letter or quote, or the hyphen in "t-s".
+export const handlesKey = ({ comp }, ch, selStart, selEnd) =>
+  isComposingKey(ch) || extends_(comp, ch, selStart, selEnd);
+
+// Adds ch to the word being composed, or starts a new word with it
+// (e.g. after "t-", a letter other than s keeps "т-" and starts a new word).
 export function typeKey({ text, comp }, ch, selStart, selEnd) {
-  if (canContinue(comp, selStart, selEnd)) {
+  if (extends_(comp, ch, selStart, selEnd)) {
     return render(text, comp.start, comp.len, comp.raw + ch);
   }
   const cleared = text.slice(0, selStart) + text.slice(selEnd);

@@ -130,6 +130,10 @@ TextService::Action TextService::Classify(WPARAM vk, wchar_t* ch) const {
             *ch = shift ? L'"' : L'\'';
             return Action::Compose;
         }
+        if (composing && vk == VK_OEM_MINUS && !shift && buuz::ContinuesWord(raw_, L'-')) {
+            *ch = L'-';  // the hyphen in "t-s"
+            return Action::Compose;
+        }
         if (composing && vk == VK_BACK) return Action::Backspace;
         if (composing && vk == VK_ESCAPE) return Action::Escape;
     }
@@ -194,6 +198,8 @@ STDMETHODIMP TextService::OnPreservedKey(ITfContext*, REFGUID, BOOL* eaten) {
 void TextService::HandleKey(TfEditCookie ec, ITfContext* context, Action action, wchar_t ch) {
     switch (action) {
         case Action::Compose:
+            // After "t-", a letter other than s keeps "т-" and starts a new word.
+            if (!raw_.empty() && !buuz::ContinuesWord(raw_, ch)) EndComposition(ec);
             raw_ += ch;
             break;
         case Action::Backspace:  // edits the typed Latin, not the Cyrillic

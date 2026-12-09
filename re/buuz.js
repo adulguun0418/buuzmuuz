@@ -57,8 +57,21 @@ export function convertWord(word) {
   return out;
 }
 
-// The IME commits the composition on any key that isn't a letter or ' / ".
-export const convert = (text) => text.replace(/[A-Za-z'"]+/g, convertWord);
+// Keys that go into the word being composed; anything else finishes it.
+export const isComposingKey = (c) => /^[A-Za-z'"]$/.test(c);
+
+// Whether key c continues the word typed so far. Addition to buuz.ime: since
+// "ts" is ц, a hyphen joins the word only between t and s, so "t-s" gives тс.
+// After "t-", any key but s finishes the word (as "т-").
+export function continuesWord(raw, c) {
+  if (raw.endsWith('-')) return c === 's' || c === 'S';
+  if (c === '-') return /[tT]$/.test(raw);
+  return isComposingKey(c);
+}
+
+// The IME commits the composition on any key that isn't a letter or ' / ",
+// except the hyphen in "t-s".
+export const convert = (text) => text.replace(/(?:[A-Za-z'"]|(?<=[tT])-(?=[sS]))+/g, convertWord);
 
 // CLI: node buuz.js [text]   (import.meta.main is false/undefined when imported or bundled)
 if (import.meta.main) {

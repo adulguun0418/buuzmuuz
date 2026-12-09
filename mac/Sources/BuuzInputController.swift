@@ -42,11 +42,18 @@ final class BuuzInputController: IMKInputController {
             break
         }
 
-        if let chars = event.characters, chars.count == 1, let c = chars.first,
-           BuuzEngine.isComposingKey(c) {
-            raw.append(c)
-            showComposition(client)
-            return true
+        if let chars = event.characters, chars.count == 1, let c = chars.first {
+            if !raw.isEmpty && BuuzEngine.continuesWord(raw, c) {
+                raw.append(c)
+                showComposition(client)
+                return true
+            }
+            if BuuzEngine.isComposingKey(c) {
+                commit(client) // e.g. after "t-", a letter other than s starts a new word
+                raw = String(c)
+                showComposition(client)
+                return true
+            }
         }
 
         commit(client)

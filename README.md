@@ -5,8 +5,9 @@ Type Mongolian Cyrillic with a Latin keyboard. This is a reimplementation of the
 reconstructed from its `buuz.ime` binary, as a web app and as input methods for Windows and macOS
 that work in every app.
 
-- [`re/`](re/): the conversion engine (`buuz.js`), the 79 rules extracted from the binary
-  (`buuz-table.json`), and the Python scripts used to analyse it.
+- [`re/`](re/): the conversion engine (`buuz.js`), the 79 rules extracted from the binary plus
+  two additions, `ts` → `ц` and `t-s` → `тс` (`buuz-table.json`), and the Python scripts used
+  to analyse it.
 - [`web/`](web/): the React + Vite web app.
 - [`windows/`](windows/): Windows input method (TSF, C++) and its Inno Setup installer.
 - [`mac/`](mac/): macOS input method (InputMethodKit, Swift).
@@ -37,5 +38,8 @@ to case, and the output keeps the case of each typed letter. `o` and `u` depend 
 a word starts as a back-vowel word (о, у) and switches to a front-vowel word (ө, ү) after э, е, ө or ү.
 Buuz only looks backwards, so a word that starts with ө or ү needs `q` or `w`
 (`qndqr` → өндөр). `e` gives э; `ye` gives е.
+
+`ts` gives ц, like `c`. That is an addition to the original Buuz, so `t-s` keeps т and с apart
+(`Bat-saikhan` → Батсайхан): the hyphen joins the word only between `t` and `s`.
 
 The original binary is not included. Its installer is `Buuz_v1.0.4.exe`.

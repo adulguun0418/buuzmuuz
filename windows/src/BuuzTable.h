@@ -62,6 +62,8 @@ inline constexpr BuuzRule kBuuzTable[] = {
     {L"SH", L"Ш", 7},
     {L"SXC", L"Щ", 7},
     {L"T", L"Т", 7},
+    {L"TS", L"Ц", 7},
+    {L"T-S", L"ТС", 7},
     {L"U", L"У", 3},
     {L"UI", L"УЙ", 3},
     {L"U\"", L"У", 15},

@@ -42,6 +42,10 @@ export default function CheatSheet() {
           <kbd>e</kbd> is <b>э</b>; use <kbd>ye</kbd> for <b>е</b>. Add <kbd>i</kbd> after a vowel for{' '}
           <b>й</b>: <code>sain</code> → сайн.
         </p>
+        <p>
+          <kbd>ts</kbd> is <b>ц</b>, like <kbd>c</kbd>. For <b>т</b> then <b>с</b>, type{' '}
+          <kbd>t-s</kbd>: <code>Bat-saikhan</code> → Батсайхан.
+        </p>
       </div>
     </aside>
   );
