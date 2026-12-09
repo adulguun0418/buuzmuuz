@@ -2,11 +2,18 @@
 
 Type Mongolian Cyrillic with a Latin keyboard. This is a reimplementation of the
 [Buuz IME](https://code.google.com/archive/p/buuz/) (v1.0.4, by Odbayar Nyamtseren, Apache 2.0),
-reconstructed from its `buuz.ime` binary, plus a React web app that uses it.
+reconstructed from its `buuz.ime` binary, as a web app and as input methods for Windows and macOS
+that work in every app.
 
 - [`re/`](re/): the conversion engine (`buuz.js`), the 79 rules extracted from the binary
   (`buuz-table.json`), and the Python scripts used to analyse it.
 - [`web/`](web/): the React + Vite web app.
+- [`windows/`](windows/): Windows input method (TSF, C++) and its Inno Setup installer.
+- [`mac/`](mac/): macOS input method (InputMethodKit, Swift).
+
+The Windows and macOS engines are checked against `re/buuz.js` on 5,000+ inputs, and GitHub Actions
+builds both, installs them on a fresh machine and (on Windows) types into real text boxes.
+Installers are attached to the [releases](../../releases).
 
 ## Run
 
@@ -19,6 +26,9 @@ npm run build   # static site in web/dist/
 ```
 
 Command line: `node re/buuz.js "Sain baina uu"` prints `Сайн байна уу`.
+
+Windows: `windows/build.ps1` (needs Visual Studio 2022 with C++, CMake, Node.js, Inno Setup 6).
+macOS: `bash mac/build.sh` (needs the Xcode Command Line Tools).
 
 ## How the conversion works
 
