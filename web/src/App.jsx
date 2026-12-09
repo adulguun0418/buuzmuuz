@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import CheatSheet from './CheatSheet.jsx';
 import Converter from './Converter.jsx';
+import Downloads from './Downloads.jsx';
 import Editor from './Editor.jsx';
 import Logo from './Logo.jsx';
 import { useStoredState } from './useStoredState.js';
@@ -55,13 +56,10 @@ export default function App() {
               Ctrl+Space switches МН/EN. The Хөрвүүлэх tab converts pasted text, and works with phone keyboards.
             </p>
           )}
+          <Downloads />
         </div>
         <CheatSheet />
       </main>
-
-      <footer>
-        Transliteration engine reimplemented from Buuz IME v1.0.4 by Odbayar Nyamtseren (Apache 2.0).
-      </footer>
     </div>
   );
 }
