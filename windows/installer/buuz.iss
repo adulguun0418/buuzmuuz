@@ -40,8 +40,9 @@ CloseApplications=no
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "{#BuildDir}\x64\Release\BuuzTIP.dll"; DestDir: "{app}\x64"; Flags: ignoreversion regserver restartreplace uninsrestartdelete 64bit
+; The 64-bit DLL is registered last, so the shared TSF profile points at its icon.
 Source: "{#BuildDir}\x86\Release\BuuzTIP.dll"; DestDir: "{app}\x86"; Flags: ignoreversion regserver restartreplace uninsrestartdelete 32bit
+Source: "{#BuildDir}\x64\Release\BuuzTIP.dll"; DestDir: "{app}\x64"; Flags: ignoreversion regserver restartreplace uninsrestartdelete 64bit
 Source: "..\README.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
 
 [Run]

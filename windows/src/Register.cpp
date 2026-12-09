@@ -86,10 +86,16 @@ HRESULT RegisterProfile(const wchar_t* dllPath) {
 }
 
 void UnregisterProfile() {
-    ComPtr<ITfInputProcessorProfileMgr> profiles;
+    ComPtr<ITfInputProcessorProfileMgr> profileMgr;
+    if (SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER,
+                                   IID_PPV_ARGS(&profileMgr)))) {
+        profileMgr->UnregisterProfile(CLSID_BuuzTextService, kBuuzLangId, GUID_BuuzProfile, 0);
+    }
+    // UnregisterProfile leaves the text service's own entry (HKLM\...\CTF\TIP\{CLSID}); this removes it.
+    ComPtr<ITfInputProcessorProfiles> profiles;
     if (SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER,
                                    IID_PPV_ARGS(&profiles)))) {
-        profiles->UnregisterProfile(CLSID_BuuzTextService, kBuuzLangId, GUID_BuuzProfile, 0);
+        profiles->Unregister(CLSID_BuuzTextService);
     }
 }
 
