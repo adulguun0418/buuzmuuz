@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import CheatSheet from './CheatSheet.jsx';
 import Converter from './Converter.jsx';
 import Editor from './Editor.jsx';
+import Logo from './Logo.jsx';
 import { useStoredState } from './useStoredState.js';
 
 export default function App() {
@@ -24,8 +25,11 @@ export default function App() {
     <div className="app">
       <header>
         <div className="brand">
-          <h1>Бууз</h1>
-          <p>Латинаар бичээд кириллээр гарга · Mongolian Cyrillic writer</p>
+          <Logo />
+          <div>
+            <h1>Бууз</h1>
+            <p>Латинаар бичээд кириллээр гарга</p>
+          </div>
         </div>
         <button
           className={`mode ${cyrillic ? 'on' : ''}`}
