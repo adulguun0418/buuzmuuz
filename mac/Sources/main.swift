@@ -27,7 +27,7 @@ func printStatus() {
 let args = CommandLine.arguments
 
 if args.contains("--register") {
-    // Tells the system about Buuz.app and adds it to the enabled input sources.
+    // Tells the system about Buuzmuuz.app and adds it to the enabled input sources.
     let status = TISRegisterInputSource(Bundle.main.bundleURL as CFURL)
     print("TISRegisterInputSource: \(status == noErr ? "ok" : "error \(status)")")
     for s in installedSources() {
@@ -50,7 +50,7 @@ if args.contains("--selftest") {
     exit(0)
 }
 
-// Normal start, launched by the system when Buuz is the active input source.
+// Normal start, launched by the system when Buuzmuuz is the active input source.
 let connection = Bundle.main.infoDictionary?["InputMethodConnectionName"] as? String ?? "Buuz_Connection"
 guard let server = IMKServer(name: connection, bundleIdentifier: bundleID) else {
     fatalError("Could not start IMKServer \(connection)")

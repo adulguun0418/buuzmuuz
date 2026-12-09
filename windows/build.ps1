@@ -22,4 +22,4 @@ Invoke-Step build/x86/Release/engine_tests.exe build/vectors.tsv
 
 $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
 Invoke-Step $iscc "/DAppVersion=$Version" installer/buuz.iss
-Write-Host "Installer: $PSScriptRoot\build\installer\Buuz-Setup-$Version.exe"
+Write-Host "Installer: $PSScriptRoot\build\installer\Buuzmuuz-Setup-$Version.exe"

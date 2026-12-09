@@ -1,4 +1,4 @@
-# Buuz
+# Buuzmuuz
 
 Type Mongolian Cyrillic with a Latin keyboard. This is a reimplementation of the
 [Buuz IME](https://code.google.com/archive/p/buuz/) (v1.0.4, by Odbayar Nyamtseren, Apache 2.0),

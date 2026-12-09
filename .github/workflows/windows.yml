@@ -62,12 +62,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Buuz-windows
-          path: windows/build/installer/Buuz-Setup-*.exe
+          name: Buuzmuuz-windows
+          path: windows/build/installer/Buuzmuuz-Setup-*.exe
 
       - name: Install silently
         run: |
-          $setup = Get-ChildItem windows/build/installer/Buuz-Setup-*.exe | Select-Object -First 1
+          $setup = Get-ChildItem windows/build/installer/Buuzmuuz-Setup-*.exe | Select-Object -First 1
           $p = Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/LOG=install.log' -Wait -PassThru
           "exit code: $($p.ExitCode)"
           if ($p.ExitCode) { Get-Content install.log -Tail 40; exit 1 }
@@ -80,21 +80,21 @@ jobs:
           Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips
           $global:LASTEXITCODE = 0
 
-      - name: Type with Buuz (64-bit, RichEdit/TSF)
+      - name: Type with Buuzmuuz (64-bit, RichEdit/TSF)
         run: windows/build/x64/Release/tip_smoke.exe richedit
 
-      - name: Type with Buuz (64-bit, EDIT/IMM32 bridge)
+      - name: Type with Buuzmuuz (64-bit, EDIT/IMM32 bridge)
         if: success() || failure()
         run: windows/build/x64/Release/tip_smoke.exe edit
 
-      - name: Type with Buuz (32-bit, RichEdit/TSF)
+      - name: Type with Buuzmuuz (32-bit, RichEdit/TSF)
         if: success() || failure()
         run: windows/build/x86/Release/tip_smoke.exe richedit
 
       - name: Uninstall silently
         if: success() || failure()
         run: |
-          $p = Start-Process "$env:ProgramFiles\Buuz\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          $p = Start-Process "$env:ProgramFiles\Buuzmuuz\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
           "exit code: $($p.ExitCode)"
           Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips
           $left = @()
@@ -103,7 +103,7 @@ jobs:
             reg query $key /s 2>$null
             if ($LASTEXITCODE -eq 0) { $left += $key }
           }
-          if (Test-Path "$env:ProgramFiles\Buuz") { Get-ChildItem -Recurse "$env:ProgramFiles\Buuz" | Select-Object FullName }
+          if (Test-Path "$env:ProgramFiles\Buuzmuuz") { Get-ChildItem -Recurse "$env:ProgramFiles\Buuzmuuz" | Select-Object FullName }
           $global:LASTEXITCODE = 0
           if ($left) { "Still registered: $left"; exit 1 }
           "All registration removed"
@@ -114,5 +114,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view $env:GITHUB_REF_NAME 2>$null | Out-Null
-          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME --title "Buuz $env:GITHUB_REF_NAME" --notes "See README." }
-          gh release upload $env:GITHUB_REF_NAME (Get-ChildItem windows/build/installer/Buuz-Setup-*.exe).FullName --clobber
+          if ($LASTEXITCODE) { gh release create $env:GITHUB_REF_NAME --title "Buuzmuuz $env:GITHUB_REF_NAME" --notes "See README." }
+          gh release upload $env:GITHUB_REF_NAME (Get-ChildItem windows/build/installer/Buuzmuuz-Setup-*.exe).FullName --clobber

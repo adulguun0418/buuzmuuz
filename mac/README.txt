@@ -1,11 +1,11 @@
-Buuz for macOS: type Mongolian Cyrillic with a Latin keyboard.
+Buuzmuuz for macOS: type Mongolian Cyrillic with a Latin keyboard.
 
 INSTALL
   1. Open Terminal in this folder (right-click the folder in Finder >
      New Terminal at Folder) and run:   bash install.sh
-  2. Pick "Buuz" from the input menu in the menu bar (or press Ctrl+Space).
+  2. Pick "Buuzmuuz" from the input menu in the menu bar (or press Ctrl+Space).
      If it isn't listed: System Settings > Keyboard > Text Input > Edit... >
-     + > Mongolian > Buuz. If it still doesn't appear, log out and back in.
+     + > Mongolian > Buuzmuuz. If it still doesn't appear, log out and back in.
 
 TYPING
   Type Latin letters; the current word is underlined and converted as you

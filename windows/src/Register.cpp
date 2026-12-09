@@ -1,6 +1,6 @@
 // regsvr32 BuuzTIP.dll        registers the COM class, the TSF profile and categories (needs admin)
 // regsvr32 /u BuuzTIP.dll     removes them
-// rundll32 BuuzTIP.dll,InstallForUser    adds Buuz to the current user's keyboards
+// rundll32 BuuzTIP.dll,InstallForUser    adds Buuzmuuz to the current user's keyboards
 // rundll32 BuuzTIP.dll,UninstallForUser  removes it again
 #include <windows.h>
 #include <msctf.h>
@@ -25,8 +25,8 @@ const GUID* const kCategories[] = {
     &GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT,
 };
 
-constexpr wchar_t kDescription[] = L"Buuz";
-// US keyboard for keys Buuz doesn't take (digits, punctuation), instead of the Mongolian layout.
+constexpr wchar_t kDescription[] = L"Buuzmuuz";
+// US keyboard for keys Buuzmuuz doesn't take (digits, punctuation), instead of the Mongolian layout.
 const HKL kUsLayout = reinterpret_cast<HKL>(static_cast<ULONG_PTR>(0x04090409));
 
 struct ComInit {

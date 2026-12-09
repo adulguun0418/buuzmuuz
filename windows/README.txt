@@ -1,10 +1,10 @@
-Buuz for Windows: type Mongolian Cyrillic with a Latin keyboard, in every app.
+Buuzmuuz for Windows: type Mongolian Cyrillic with a Latin keyboard, in every app.
 
 USING IT
-  Switch to Buuz with Win+Space (or click the language button on the taskbar
-  and pick "Mongolian (Cyrillic) - Buuz"). If it isn't listed: Settings >
+  Switch to Buuzmuuz with Win+Space (or click the language button on the taskbar
+  and pick "Mongolian (Cyrillic) - Buuzmuuz"). If it isn't listed: Settings >
   Time & language > Language & region > Mongolian > Language options >
-  Add a keyboard > Buuz.
+  Add a keyboard > Buuzmuuz.
 
   Type Latin letters; the current word is underlined and converted as you
   type (c -> ц, then ch -> ч). Space, Enter or punctuation finishes the word.
@@ -18,6 +18,6 @@ USING IT
   t-s gives тс (ts is ц): Bat-saikhan -> Батсайхан.
 
 UNINSTALL
-  Settings > Apps > Installed apps > Buuz > Uninstall.
+  Settings > Apps > Installed apps > Buuzmuuz > Uninstall.
 
 Rules from Buuz IME v1.0.4, (c) 2009-2012 Odbayar Nyamtseren, Apache License 2.0.
