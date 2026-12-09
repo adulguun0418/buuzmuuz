@@ -29,7 +29,7 @@ export default function App() {
         <div className="brand">
           <Logo />
           <div>
-            <h1>Бууз</h1>
+            <h1>Buuzmuuz</h1>
             <p>Латинаар бичээд кириллээр гарга</p>
           </div>
         </div>

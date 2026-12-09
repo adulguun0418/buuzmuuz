@@ -35,7 +35,7 @@ export default function CheatSheet() {
         <p>
           <kbd className="back">o</kbd> <kbd className="back">u</kbd> give <b>о у</b> by default, and{' '}
           <kbd className="front">o</kbd> <kbd className="front">u</kbd> give <b>ө ү</b> once the word has
-          had <b>э е ө ү</b>. Buuz only looks backwards, so start a front-vowel word with{' '}
+          had <b>э е ө ү</b>. Buuzmuuz only looks backwards, so start a front-vowel word with{' '}
           <kbd>q</kbd> / <kbd>w</kbd>: <code>qndqr</code> → өндөр, <code>hwreh</code> → хүрэх.
         </p>
         <p>
