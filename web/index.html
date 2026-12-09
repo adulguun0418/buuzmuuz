@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#0a0f0d" />
+    <script>
+      // Pick the theme before the first paint: the saved choice, else the system's.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('buuz.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#e7eeea');
+      })();
+    </script>
     <title>Buuz — Mongolian Cyrillic writer</title>
   </head>
   <body>

@@ -4,6 +4,7 @@ import Converter from './Converter.jsx';
 import Downloads from './Downloads.jsx';
 import Editor from './Editor.jsx';
 import Logo from './Logo.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import { useStoredState } from './useStoredState.js';
 
 export default function App() {
@@ -32,15 +33,18 @@ export default function App() {
             <p>Латинаар бичээд кириллээр гарга</p>
           </div>
         </div>
-        <button
-          className={`mode ${cyrillic ? 'on' : ''}`}
-          onClick={() => setCyrillic(!cyrillic)}
-          title="Ctrl+Space"
-          aria-pressed={cyrillic}
-        >
-          <span className={cyrillic ? 'active' : ''}>МН</span>
-          <span className={cyrillic ? '' : 'active'}>EN</span>
-        </button>
+        <div className="header-actions">
+          <button
+            className={`mode ${cyrillic ? 'on' : ''}`}
+            onClick={() => setCyrillic(!cyrillic)}
+            title="Ctrl+Space"
+            aria-pressed={cyrillic}
+          >
+            <span className={cyrillic ? 'active' : ''}>МН</span>
+            <span className={cyrillic ? '' : 'active'}>EN</span>
+          </button>
+          <ThemeToggle />
+        </div>
       </header>
 
       <nav className="tabs" role="tablist">

@@ -2,7 +2,7 @@
 // Same drawing as public/favicon.svg.
 export default function Logo({ size = 40 }) {
   const tile = 'var(--logo-tile)';
-  const mint = 'var(--accent)';
+  const mint = 'var(--logo-mint)';
   return (
     <svg className="logo" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
       <rect width="32" height="32" rx="9" fill={tile} />
